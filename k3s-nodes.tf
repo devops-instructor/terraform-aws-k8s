@@ -1,7 +1,7 @@
 # K3s Server
 resource "aws_instance" "k3s_server" {
   ami           = "ami-096f5760b00bcd95c" # Ubuntu Server 24.04 LTS
-  instance_type = "t3.small"
+  instance_type = "t3.small"              # 2 vCPU, 2 GiB Memory
   key_name      = "k8s-keypair"
 
   vpc_security_group_ids = [aws_security_group.k8s_nodes_sg.id]
@@ -16,7 +16,7 @@ resource "aws_instance" "k3s_worker" {
   count = 1
 
   ami           = "ami-096f5760b00bcd95c" # Ubuntu Server 24.04 LTS
-  instance_type = "t3.small"
+  instance_type = "t3.small"              # 2 vCPU, 2 GiB Memory
   key_name      = "k8s-keypair"
 
   vpc_security_group_ids = [aws_security_group.k8s_nodes_sg.id]
